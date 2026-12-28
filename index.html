@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SHIKARI MUSIC — Independent music, visuals and creative culture.">
+  <title>SHIKARI MUSIC | Official</title>
+  <style>
+    :root{--bg:#07080d;--panel:#10131d;--blue:#246bff;--purple:#8c4dff;--red:#e53945;--muted:#a9afc1;--white:#f7f8fc}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+    a{color:inherit;text-decoration:none}
+    .nav{position:absolute;z-index:3;top:0;left:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:26px 7%;border-bottom:1px solid #ffffff20}
+    .brand{display:flex;align-items:center;flex:0 0 auto}.brand img{display:block;width:auto;height:76px;max-width:300px;object-fit:contain}.brand span{color:#5b8cff}
+    .links{display:flex;gap:28px;color:#e1e5f0;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+    .hero{min-height:740px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;padding:110px 7% 70px;position:relative;overflow:hidden;background:radial-gradient(circle at 68% 45%,#132a68 0,#0b1020 28%,#07080d 68%)}
+    .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07080d 0%,#07080d88 48%,transparent 100%);pointer-events:none}
+    .copy{position:relative;z-index:2;max-width:650px}
+    .eyebrow{color:#8daeff;letter-spacing:5px;font-size:11px;font-weight:bold}
+    h1{font-size:clamp(58px,9vw,116px);line-height:.88;letter-spacing:-5px;margin:22px 0}
+    h1 span{color:#6793ff}
+    .tag{font-size:17px;color:#c6ccda;letter-spacing:2px;margin-bottom:32px}
+    .btn{display:inline-block;padding:15px 25px;background:linear-gradient(110deg,var(--blue),var(--purple));border-radius:3px;font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase}
+    .portrait{position:relative;z-index:1;justify-self:end;width:min(100%,500px);height:570px;overflow:hidden;border-radius:4px;box-shadow:0 20px 90px #164bff55}
+    .portrait img{width:100%;height:100%;object-fit:cover;object-position:center 20%;filter:contrast(1.05)}
+    section{padding:90px 7%}.section-label{color:#7fa2ff;font-size:11px;letter-spacing:4px;text-transform:uppercase}
+    h2{font-size:clamp(34px,5vw,58px);margin:14px 0 35px;letter-spacing:-2px}
+    .about{background:#0b0d14}.about p{max-width:720px;color:var(--muted);font-size:17px;line-height:1.8}
+    .music-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .track{padding:26px;background:linear-gradient(145deg,#151b2c,#0d0f17);border:1px solid #ffffff12;min-height:130px}
+    .track small{color:#7fa2ff;letter-spacing:2px}.track h3{font-size:22px;margin:15px 0 0}.track h3 a:hover{color:#7fa2ff}
+    
+
+
+    .interests{background:linear-gradient(145deg,#0b0d14,#10182a)}
+    .interest-intro{max-width:760px;color:var(--muted);font-size:17px;line-height:1.8}
+    .interest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+    .interest-card{padding:25px;background:linear-gradient(145deg,#171d30,#0c0f18);border:1px solid #ffffff18;border-radius:5px;min-height:205px}
+    .interest-card .interest-icon{font-size:28px}
+    .interest-card h3{margin:15px 0 10px;font-size:20px;color:#f7f8fc}
+    .interest-card p{margin:0;color:#a9afc1;line-height:1.7;font-size:14px}
+    @media(max-width:760px){.interest-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:430px){.interest-grid{grid-template-columns:1fr}}
+
+    .gallery{padding:90px 7%;background:#090b12}
+    .photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+    .photo-grid a{display:block;overflow:hidden;border:1px solid #ffffff20;border-radius:5px;background:#111}
+    .photo-grid img{display:block;width:100%;height:360px;object-fit:cover;transition:transform .45s ease,filter .45s ease}
+    .photo-grid a:hover img{transform:scale(1.045);filter:brightness(1.08)}
+    .photo-grid a:nth-child(4),.photo-grid a:nth-child(5){grid-column:span 1}
+    @media(max-width:760px){.gallery{padding:65px 5%}.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo-grid img{height:250px}}
+    @media(max-width:420px){.photo-grid{grid-template-columns:1fr}.photo-grid img{height:auto;max-height:480px;object-fit:cover}}
+
+    .booking{background:linear-gradient(145deg,#0d101a,#090a10);border-top:1px solid #ffffff12}
+    .booking-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:38px;align-items:start}
+    .price-card{padding:30px;background:linear-gradient(145deg,#171d30,#0c0f18);border:1px solid #ffffff20;border-radius:6px;position:sticky;top:25px}
+    .price-card .amount{font-size:clamp(38px,5vw,58px);font-weight:900;color:#fff;margin:12px 0}
+    .price-card .amount span{font-size:15px;color:#a9afc1;font-weight:normal}
+    .booking-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .field{display:flex;flex-direction:column;gap:8px}
+    .field.full{grid-column:1/-1}
+    .field label{font-size:11px;letter-spacing:1.5px;color:#aeb8d0;text-transform:uppercase}
+    .field input,.field select,.field textarea{width:100%;padding:14px;background:#090c14;border:1px solid #ffffff26;border-radius:3px;color:#fff;font:inherit;outline:none}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:#6793ff}
+    .field textarea{min-height:110px;resize:vertical}
+    .booking-form .btn{border:0;color:#fff;cursor:pointer;grid-column:1/-1;width:100%}
+    .booking-note{font-size:12px;color:#9da8c0;line-height:1.7}
+    .payment-panel{display:none;margin-top:28px;padding:26px;background:linear-gradient(145deg,#121a2d,#0b0e17);border:1px solid #6793ff66;border-radius:7px}
+    .payment-panel.visible{display:block}.payment-grid{display:grid;grid-template-columns:minmax(220px,330px) 1fr;gap:26px;align-items:center}
+    .qr-frame{background:#fff;padding:12px;border-radius:5px;max-width:330px}.qr-frame img{display:block;width:100%;height:auto}
+    .payment-panel input{width:100%;padding:13px;background:#090c14;border:1px solid #ffffff26;border-radius:3px;color:#fff;font:inherit}
+    .payment-panel .btn{border:0;color:#fff;cursor:pointer;width:100%;margin-top:12px}
+    @media(max-width:760px){.payment-grid{grid-template-columns:1fr}.qr-frame{margin:auto;width:min(100%,330px)}}
+    @media(max-width:760px){.booking-wrap{grid-template-columns:1fr}.price-card{position:static}.booking-form{grid-template-columns:1fr}.field.full{grid-column:auto}}
+
+    .nation-vision{background:linear-gradient(145deg,#08090d,#11131a 55%,#08090d);border-top:2px solid #e31b35;border-bottom:2px solid #1769d2}
+    .nation-vision .section-label{color:#ff334b}
+    .nation-vision h2{background:linear-gradient(90deg,#fff 0%,#f3263f 48%,#1682ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .vision-lead{max-width:850px;color:#d0d2d8;font-size:18px;line-height:1.85}
+    .vision-banner{margin:34px auto;padding:18px;text-align:center;border:1px solid #e5e7eb;border-radius:8px;background:#fff;overflow:hidden;max-width:1050px}
+    .vision-banner img{display:block;width:100%;height:auto;max-height:430px;object-fit:contain}
+    
+    .vision-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:30px}
+    .vision-card{padding:23px;background:linear-gradient(145deg,#17151a,#0c1018);border:1px solid #e31b3540;border-left:3px solid #1769d2;border-radius:6px}
+    .vision-card h3{font-size:19px;margin:0 0 12px;color:#fff}
+    .vision-card ul{padding-left:19px;margin:0;color:#c4c6ce;line-height:1.85;font-size:14px}
+    .vision-card li::marker{color:#f3263f}
+    .vision-note{color:#c4c6ce;line-height:1.8;max-width:850px;margin-top:28px;border-left:3px solid #1769d2;padding-left:16px}
+    @media(max-width:650px){.vision-grid{grid-template-columns:1fr}.vision-lead{font-size:16px}.vision-banner img{max-height:none}}
+
+    .contact{background:radial-gradient(circle at 80% 30%,#172b61,#0b0d14 55%)}
+    .contact p{color:var(--muted);line-height:1.7}
+    footer{padding:25px 7%;display:flex;justify-content:space-between;gap:20px;color:#7f879b;font-size:11px;letter-spacing:1.5px;border-top:1px solid #ffffff12}
+    @media(max-width:760px){.nav{padding:20px 6%}.brand img{height:60px;max-width:240px}.links{gap:12px;font-size:9px}.hero{grid-template-columns:1fr;padding:125px 6% 55px;gap:35px}.hero:after{background:linear-gradient(180deg,#07080d55,#07080d 75%)}.portrait{justify-self:start;width:100%;height:430px;max-width:460px}.music-grid{grid-template-columns:1fr 1fr}section{padding:65px 6%}footer{flex-direction:column}}
+    @media(max-width:430px){.links{gap:8px}.brand img{height:52px;max-width:200px}.music-grid{grid-template-columns:1fr}h1{letter-spacing:-3px}}
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="#" aria-label="SHIKARI MUSIC home"><img src="assets/shikari-music-logo.webp" alt="SHIKARI MUSIC logo"></a>
+    <div class="links"><a href="#about">About</a><a href="#artist">Artist</a><a href="#music">Music</a><a href="#interests">Interests</a><a href="#nation-vision">Nation Vision</a><a href="#booking">Bookings</a><a href="#gallery">Gallery</a><a href="https://www.youtube.com/@shikarimusics" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/profile.php?id=61582426134039" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/shikari_musics/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@shikari.music" target="_blank" rel="noopener">TikTok</a><a href="#contact">Contact</a></div>
+  </nav>
+  <main>
+    <header class="hero">
+      <div class="copy">
+        <div class="eyebrow">INDEPENDENT MUSIC • NEPAL</div>
+        <h1>SHIKARI<br><span>MUSIC.</span></h1>
+        <div class="tag">SHISHIR BANSTOLA <span style="color:#6793ff">(SHIKARI)</span><br>ALWAYS DIFFERENT.</div>
+        <a class="btn" href="https://www.youtube.com/@shikarimusics" target="_blank" rel="noopener">Watch on YouTube</a>
+      </div>
+      <div class="portrait"><img src="assets/shikari-artist.webp" alt="SHIKARI MUSIC artist recording in a studio"></div>
+    </header>
+    <section class="about" id="about">
+      <div class="section-label">THE STORY</div>
+      <h2>Shishir Banstola — Shikari.</h2>
+      <p>SHIKARI MUSIC is an independent music platform built around original sound, creative expression and a different point of view. Discover the releases, follow the journey and connect for collaborations.</p>
+    </section>
+
+    <section class="about" id="artist">
+      <div class="section-label">THE ARTIST</div>
+      <h2>Shishir Banstola <span style="color:#6793ff">aka Shikari Music</span></h2>
+      <p><strong>From:</strong> Fulbari, Pokhara–11, Kaski, Nepal<br>
+      <strong>Date of Birth:</strong> 3 March 2006 (AD) | 19 Falgun 2062 (BS)</p>
+      <p>Shishir Banstola, professionally known as Shikari Music, is an aspiring music artist and creative individual from Fulbari, Pokhara–11, Kaski, Nepal. Driven by a passion for music, creativity and artistic expression, he aims to build a distinctive identity in the Nepali music scene. Through original work and dedication, he hopes to connect with audiences and represent his generation.</p>
+      <h3 style="color:#7fa2ff;margin-top:32px">Live Performance Experience</h3>
+      <p>Shikari Music is an underground artist and rapper with extensive experience performing live at concerts, festivals and events across Nepal. He has brought his energetic stage performances to Hemja Mahotsav, Lakeside Riddim and Pokhara Mahotsav, as well as events in Beni and other locations. Through these performances, he has demonstrated a strong ability to engage audiences, entertain large crowds and create memorable live-show experiences. His stage presence and connection with the audience continue to strengthen his identity in Nepal’s underground music scene.</p>
+      <h3 style="color:#7fa2ff;margin-top:32px">Educational Background</h3>
+      <p><strong>Class 8:</strong> Bhasker Memorial School, Fulbari, Pokhara–11<br>
+      <strong>Class 10:</strong> Shree Shitaladevi Community Secondary School<br>
+      <strong>Grades 11–12:</strong> Pokhara United Academy, Science Faculty<br>
+      <strong>Bachelor's:</strong> Information Technology (IT)</p>
+      <p><strong>Artist motto:</strong> Always Different.</p>
+      
+    </section>
+
+
+    <section class="interests" id="interests">
+      <div class="section-label">BEYOND THE MUSIC</div>
+      <h2>More Than One Passion.</h2>
+      <p class="interest-intro">Music is at the heart of my creative identity, but my curiosity goes far beyond the stage. I enjoy exploring technology, sports, the outdoors and the natural world—building knowledge and discovering new possibilities along the way.</p>
+      <div class="interest-grid">
+        <article class="interest-card">
+          <div class="interest-icon">🎵</div>
+          <h3>Music & Creative Arts</h3>
+          <p>Rap, hip-hop, songwriting, music production, recording, mixing, mastering, live performances, artist branding and creative collaborations through SHIKARI MUSIC.</p>
+        </article>
+        <article class="interest-card">
+          <div class="interest-icon">💻</div>
+          <h3>Information Technology</h3>
+          <p>Programming, Python, JavaScript, web and app development, networking, cybersecurity, artificial intelligence, game development and digital innovation.</p>
+        </article>
+        <article class="interest-card">
+          <div class="interest-icon">⚽</div>
+          <h3>Football & Basketball</h3>
+          <p>Following teams, players, leagues and tournaments, while exploring match analysis, tactics, player statistics and the excitement of competition.</p>
+        </article>
+        <article class="interest-card">
+          <div class="interest-icon">🏔️</div>
+          <h3>Trekking & Adventure</h3>
+          <p>Hiking, mountain exploration, adventure travel and discovering Nepal’s Himalayas, lakes, forests, trekking trails and tourism destinations.</p>
+        </article>
+        <article class="interest-card">
+          <div class="interest-icon">🌿</div>
+          <h3>Medicinal Herbs</h3>
+          <p>Learning about Himalayan medicinal plants, Ayurveda, traditional uses, plant identification, herbal cultivation, active compounds, scientific research and safety.</p>
+        </article>
+        <article class="interest-card">
+          <div class="interest-icon">🌄</div>
+          <h3>Nature & Exploration</h3>
+          <p>Discovering natural landscapes, biodiversity, local culture and new places—and understanding how nature, science and responsible tourism connect.</p>
+        </article>
+      </div>
+      <h3 style="color:#7fa2ff;margin:38px 0 10px">My Vision</h3>
+      <p class="interest-intro">To combine creativity, technology, sports, adventure, tourism and natural science to keep learning, develop useful skills, create meaningful projects and build future opportunities. I believe in staying curious, thinking independently and being always different.</p>
+    </section>
+
+    <section id="music">
+      <div class="section-label">SELECTED RELEASES</div>
+      <h2>Music & Projects</h2>
+      <div class="music-grid">
+        <article class="track"><small>01 / TRACK</small><h3><a href="https://www.youtube.com/watch?v=gOE0OgYJJzI" target="_blank" rel="noopener">के होला ??</a></h3><p style="color:#9da8c0;font-size:12px;margin-top:14px">Watch on YouTube ↗</p></article>
+        <article class="track"><small>02 / TRACK</small><h3><a href="https://www.youtube.com/watch?v=rEjkh3_KiW0" target="_blank" rel="noopener">YETA TIRA AAIJA OI</a></h3><p style="color:#9da8c0;font-size:12px;margin-top:14px">Watch on YouTube ↗</p></article>
+        <article class="track"><small>03 / TRACK</small><h3><a href="https://www.youtube.com/watch?v=FxCLvnzl0iw" target="_blank" rel="noopener">BATTIDAI</a></h3><p style="color:#9da8c0;font-size:12px;margin-top:14px">Watch on YouTube ↗</p></article>
+        <article class="track"><small>04 / TRACK</small><h3><a href="https://www.youtube.com/watch?v=QG2M3OkI8wg" target="_blank" rel="noopener">NAJAU</a></h3><p style="color:#9da8c0;font-size:12px;margin-top:14px">Watch on YouTube ↗</p></article>
+        <article class="track"><small>05 / TRACK</small><h3><a href="https://www.youtube.com/watch?v=6QJkTWxTEWM" target="_blank" rel="noopener">PRASHNA</a></h3><p style="color:#9da8c0;font-size:12px;margin-top:14px">Watch on YouTube ↗</p></article>
+        <article class="track"><small>06 / TRACK</small><h3><a href="https://www.youtube.com/watch?v=sGK0uaYVOAc" target="_blank" rel="noopener">Farak xa</a></h3><p style="color:#9da8c0;font-size:12px;margin-top:14px">Watch on YouTube ↗</p></article>
+        <article class="track"><small>07 / TRACK</small><h3><a href="https://www.youtube.com/watch?v=2pVEQCI1R0k" target="_blank" rel="noopener">SAMJANA MAI SIMIT</a></h3><p style="color:#9da8c0;font-size:12px;margin-top:14px">Watch on YouTube ↗</p></article>
+        <article class="track"><small>08 / TRACK</small><h3><a href="https://www.youtube.com/watch?v=op6J8riUeJ0" target="_blank" rel="noopener">Sathi</a></h3><p style="color:#9da8c0;font-size:12px;margin-top:14px">Watch on YouTube ↗</p></article>
+        <article class="track"><small>09 / TRACK</small><h3><a href="https://www.youtube.com/watch?v=01_95822gXU" target="_blank" rel="noopener">Haude kta</a></h3><p style="color:#9da8c0;font-size:12px;margin-top:14px">Watch on YouTube ↗</p></article>
+        <article class="track"><small>10 / TRACK</small><h3><a href="https://www.youtube.com/watch?v=YdMdJLd3MDI" target="_blank" rel="noopener">Aaja khatam xu</a></h3><p style="color:#9da8c0;font-size:12px;margin-top:14px">Watch on YouTube ↗</p></article>
+        <article class="track"><small>11 / TRACK</small><h3><a href="https://www.youtube.com/watch?v=IQ-N4IR3Gts" target="_blank" rel="noopener">Halchal</a></h3><p style="color:#9da8c0;font-size:12px;margin-top:14px">Watch on YouTube ↗</p></article>
+        <article class="track"><small>12 / TRACK</small><h3><a href="https://www.youtube.com/watch?v=D1q-uODPgrE" target="_blank" rel="noopener">Nakali</a></h3><p style="color:#9da8c0;font-size:12px;margin-top:14px">Watch on YouTube ↗</p></article>
+        <article class="track"><small>13 / TRACK</small><h3><a href="https://www.youtube.com/watch?v=CqLwIUx-6R8" target="_blank" rel="noopener">Dherai paxi</a></h3><p style="color:#9da8c0;font-size:12px;margin-top:14px">Watch on YouTube ↗</p></article>
+        <article class="track"><small>14 / TRACK</small><h3><a href="https://www.youtube.com/watch?v=3jAQbpIrrLI" target="_blank" rel="noopener">suna na kanxi</a></h3><p style="color:#9da8c0;font-size:12px;margin-top:14px">Watch on YouTube ↗</p></article>
+        <article class="track"><small>15 / TRACK</small><h3><a href="https://www.youtube.com/watch?v=qY8hi0jBQeg" target="_blank" rel="noopener">pagal premi</a></h3><p style="color:#9da8c0;font-size:12px;margin-top:14px">Watch on YouTube ↗</p></article>
+        <article class="track"><small>16 / TRACK</small><h3><a href="https://www.youtube.com/watch?v=GhCvZbnJ9Jw" target="_blank" rel="noopener">life</a></h3><p style="color:#9da8c0;font-size:12px;margin-top:14px">Watch on YouTube ↗</p></article>
+        <article class="track"><small>17 / TRACK</small><h3><a href="https://www.youtube.com/watch?v=QXPEm9vRI0c" target="_blank" rel="noopener">prashna</a></h3><p style="color:#9da8c0;font-size:12px;margin-top:14px">Watch on YouTube ↗</p></article>
+        <article class="track"><small>18 / TRACK</small><h3><a href="https://www.youtube.com/watch?v=WkyfBiOnU5g" target="_blank" rel="noopener">swarthi sansar</a></h3><p style="color:#9da8c0;font-size:12px;margin-top:14px">Watch on YouTube ↗</p></article>
+        <article class="track"><small>19 / TRACK</small><h3><a href="https://www.youtube.com/watch?v=RsZ8QY3gLUE" target="_blank" rel="noopener">SHOT</a></h3><p style="color:#9da8c0;font-size:12px;margin-top:14px">Watch on YouTube ↗</p></article>
+        <article class="track"><small>20 / TRACK</small><h3><a href="https://www.youtube.com/watch?v=RE5x42Iq-n4" target="_blank" rel="noopener">savage</a></h3><p style="color:#9da8c0;font-size:12px;margin-top:14px">Watch on YouTube ↗</p></article>
+      </div>
+    </section>
+
+
+    <section class="gallery" id="gallery">
+      <div class="section-label">OFFSTAGE • ONSTAGE • EVERYWHERE</div>
+      <h2>SHIKARI in Frames.</h2>
+      <p style="color:#9da8c0;max-width:650px;line-height:1.7">A collection of artist portraits, live-performance moments and personal style.</p>
+      <div class="photo-grid">
+        <a href="assets/shikari-photo-01.webp" target="_blank" rel="noopener"><img src="assets/shikari-photo-01.webp" alt="Shikari Music portrait overlooking the hills" loading="lazy"></a>
+        <a href="assets/shikari-photo-02.webp" target="_blank" rel="noopener"><img src="assets/shikari-photo-02.webp" alt="Shikari Music in a white robe by the pool" loading="lazy"></a>
+        <a href="assets/shikari-photo-03.webp" target="_blank" rel="noopener"><img src="assets/shikari-photo-03.webp" alt="Shikari Music performing with a microphone on stage" loading="lazy"></a>
+        <a href="assets/shikari-photo-04.webp" target="_blank" rel="noopener"><img src="assets/shikari-photo-04.webp" alt="Shikari Music live performance portrait" loading="lazy"></a>
+        <a href="assets/shikari-photo-05.webp" target="_blank" rel="noopener"><img src="assets/shikari-photo-05.webp" alt="Shikari Music at a night venue" loading="lazy"></a>
+        <a href="assets/shikari-recording-sunset.webp" target="_blank" rel="noopener"><img src="assets/shikari-recording-sunset.webp" alt="Shikari Music recording outdoors at sunset" loading="lazy"></a>
+        <a href="assets/shikari-live-event-crowd.webp" target="_blank" rel="noopener"><img src="assets/shikari-live-event-crowd.webp" alt="Shikari Music with artists and friends at a live event" loading="lazy"></a>
+        <a href="assets/shikari-studio-session.webp" target="_blank" rel="noopener"><img src="assets/shikari-studio-session.webp" alt="Shikari Music in a recording studio" loading="lazy"></a>
+        <a href="assets/shikari-stage-performance.webp" target="_blank" rel="noopener"><img src="assets/shikari-stage-performance.webp" alt="Shikari Music performing live on stage" loading="lazy"></a>
+        <a href="assets/shikari-backstage-moment.webp" target="_blank" rel="noopener"><img src="assets/shikari-backstage-moment.webp" alt="Shikari Music backstage" loading="lazy"></a>
+      </div>
+    </section>
+
+    <section class="booking" id="booking">
+      <div class="section-label">LIVE PERFORMANCE BOOKINGS</div>
+      <h2>Book SHIKARI MUSIC.</h2>
+      <div class="booking-wrap">
+        <div class="price-card">
+          <div class="section-label">OFFICIAL SHOW RATE</div>
+          <div class="amount">NPR 40,000 <span>/ concert or show</span></div>
+          <p style="color:#c6ccda;line-height:1.7">Bring SHIKARI MUSIC to your concert, festival, college event, club night or private show.</p>
+          <p class="booking-note">Submit an enquiry with your event details. The team will contact you to confirm availability, performance requirements and final arrangements.</p>
+          <p style="color:#7fa2ff;font-size:12px;letter-spacing:1px">WHATSAPP: +977 984-6991769</p>
+        </div>
+        <form class="booking-form" id="bookingForm">
+          <div class="field"><label for="bookName">Your name *</label><input id="bookName" name="name" required placeholder="Full name"></div>
+          <div class="field"><label for="bookPhone">Contact number *</label><input id="bookPhone" name="phone" required type="tel" placeholder="+977 98XXXXXXXX"></div>
+          <div class="field"><label for="eventType">Event type *</label><select id="eventType" name="type" required><option value="">Select event type</option><option>Concert</option><option>College / University Show</option><option>Festival</option><option>Club / Night Show</option><option>Private Event</option><option>Other</option></select></div>
+          <div class="field"><label for="eventDate">Event date *</label><input id="eventDate" name="date" type="date" required></div>
+          <div class="field"><label for="eventVenue">Venue / city *</label><input id="eventVenue" name="venue" required placeholder="Venue name, city"></div>
+          <div class="field"><label for="organizer">Organization (optional)</label><input id="organizer" name="organizer" placeholder="Company / organizer"></div>
+          <div class="field full"><label for="eventDetails">Event details</label><textarea id="eventDetails" name="details" placeholder="Expected audience, event time, performance duration, or other details..."></textarea></div>
+          <button class="btn" type="submit">Send Booking Enquiry on WhatsApp</button>
+          <p class="booking-note field full">Submit your enquiry to view the bank QR and pay the booking advance. Your booking is confirmed only after the payment is checked by SHIKARI MUSIC. Travel, accommodation and other event costs can be discussed separately.</p>
+        </form>
+      </div>
+      <div class="payment-panel" id="paymentPanel" aria-live="polite">
+        <div class="section-label">SECURE YOUR SHOW DATE</div>
+        <h2 style="font-size:clamp(27px,4vw,40px);margin:10px 0 8px">Bank QR Advance Payment</h2>
+        <p style="color:#c6ccda;line-height:1.7">Scan this Rastriya Banijya Bank QR using your mobile banking app. Enter the advance amount shown below and complete the transfer.</p>
+        <div class="payment-grid">
+          <div class="qr-frame"><img src="assets/rastriya-banijya-bank-qr.webp" alt="Rastriya Banijya Bank payment QR code"></div>
+          <div>
+            <p class="booking-note">SHOW RATE</p><div style="font-size:24px;font-weight:800">NPR 40,000</div>
+            <p class="booking-note">ADVANCE TO PAY (50% default)</p><div style="font-size:36px;font-weight:900;color:#8daeff">NPR 20,000</div>
+            <p class="booking-note">Remaining balance: NPR 20,000, payable as agreed. If you want a different advance amount, contact us before paying.</p>
+            <form id="paymentProofForm" class="field" style="margin-top:18px">
+              <label for="transactionId">Bank transaction ID / reference *</label>
+              <input id="transactionId" required placeholder="Enter your transaction reference">
+              <label for="paymentScreenshot" style="margin-top:10px">Payment screenshot (optional here)</label>
+              <input id="paymentScreenshot" type="file" accept="image/*">
+              <p class="booking-note">After sending the details, attach your payment screenshot in the WhatsApp chat. The file selected here is not uploaded automatically.</p>
+              <button class="btn" type="submit">Send Payment Details on WhatsApp</button>
+            </form>
+            <p class="booking-note" style="margin-top:12px">Payment status remains PENDING until the team verifies the transfer. Do not treat this QR display or form submission as payment confirmation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="nation-vision" id="nation-vision">
+      <div class="section-label">OUR VISION TOWARDS NATION</div>
+      <h2>A Better Pokhara. A Better Nepal.</h2>
+      <p class="vision-lead">Our vision is to see Nepal become a nation where every child can learn, every young person can find meaningful opportunities, every community can access quality healthcare, and our natural and cultural heritage is protected. We believe development begins with responsible citizens, united communities and practical action.</p>
+      <div class="vision-banner">
+        <img src="assets/nepal-our-pride.png" alt="Map of Nepal with JAY DESH JAY NEPAL inside">
+      </div>
+      <div class="section-label">10 NATIONAL DEVELOPMENT PRIORITIES</div>
+      <div class="vision-grid">
+        <article class="vision-card"><h3>01 · Education Reform</h3><ul><li>Practical, skill-based and inclusive education.</li><li>Scholarships and learning support for children in need.</li><li>IT, AI, coding and technical training.</li><li>Stronger public schools and libraries.</li></ul></article>
+        <article class="vision-card"><h3>02 · Healthcare Development</h3><ul><li>Affordable and accessible healthcare.</li><li>Better rural health facilities and emergency services.</li><li>Health awareness, prevention and first-aid training.</li></ul></article>
+        <article class="vision-card"><h3>03 · Employment & Entrepreneurship</h3><ul><li>Support young entrepreneurs and local industries.</li><li>Expand vocational training, internships and job pathways.</li><li>Create opportunities for young people within Nepal.</li></ul></article>
+        <article class="vision-card"><h3>04 · Energy & Infrastructure</h3><ul><li>Reliable electricity and renewable energy.</li><li>Safer roads, bridges and public transport.</li><li>Accessible internet and digital infrastructure.</li></ul></article>
+        <article class="vision-card"><h3>05 · Environment Protection</h3><ul><li>Protect forests, rivers, lakes and biodiversity.</li><li>Reduce plastic pollution and improve recycling.</li><li>Promote clean communities and responsible development.</li></ul></article>
+        <article class="vision-card"><h3>06 · Agriculture Modernization</h3><ul><li>Support farmers with modern tools and fair markets.</li><li>Promote sustainable farming and medicinal herbs.</li><li>Develop food processing and local value chains.</li></ul></article>
+        <article class="vision-card"><h3>07 · Good Governance</h3><ul><li>Transparent public spending and accountable leadership.</li><li>Reduce corruption and improve public services.</li><li>Encourage citizen participation in decisions.</li></ul></article>
+        <article class="vision-card"><h3>08 · Social Development</h3><ul><li>Support children, older people and people with disabilities.</li><li>Promote equality, dignity and inclusion.</li><li>Stand with vulnerable families and communities.</li></ul></article>
+        <article class="vision-card"><h3>09 · Culture & Tourism</h3><ul><li>Preserve Nepali culture, heritage and languages.</li><li>Promote sustainable tourism and trekking.</li><li>Support local artists, musicians and small businesses.</li></ul></article>
+        <article class="vision-card"><h3>10 · Sports Development</h3><ul><li>Improve access to football, basketball and other sports.</li><li>Support youth academies and community tournaments.</li><li>Encourage teamwork, discipline and healthy living.</li></ul></article>
+      </div>
+      <div class="section-label" style="margin-top:46px">OUR VISION FOR POKHARA</div>
+      <div class="vision-grid">
+        <article class="vision-card"><h3>Protect Our Lakes & Nature</h3><ul><li>Protect Phewa, Begnas, Rupa and other lakes.</li><li>Reduce sewage and waste entering waterways.</li><li>Conserve wetlands, forests and natural drainage.</li></ul></article>
+        <article class="vision-card"><h3>Build a Clean, Connected City</h3><ul><li>Improve waste sorting, recycling and composting.</li><li>Promote reliable public transport, safe footpaths and cycling.</li><li>Improve road safety, drainage and public spaces.</li></ul></article>
+        <article class="vision-card"><h3>Grow Tourism & Local Opportunity</h3><ul><li>Promote the lakes, trekking routes and cultural destinations.</li><li>Support local guides, homestays, farmers and artists.</li><li>Spread tourism benefits across all communities and wards.</li></ul></article>
+        <article class="vision-card"><h3>Empower Youth Through IT & Sports</h3><ul><li>Create accessible digital learning and innovation opportunities.</li><li>Support football, basketball and community fitness.</li><li>Connect young people with skills, mentors and jobs.</li></ul></article>
+      </div>
+      <p class="vision-note"><strong style="color:#f7f8fc">Our commitment:</strong> We believe real progress is built through honesty, compassion, teamwork and action. We want to contribute to a better future for Pokhara first, and then work together for a stronger Nepal. This is a vision we hope to support through our creativity, community service and responsible citizenship.</p>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="section-label">LET'S CONNECT</div>
+      <h2>Make some noise.</h2>
+      <p>For music collaborations, bookings and business enquiries:</p>
+      <a class="btn" href="https://www.youtube.com/@shikarimusics" target="_blank" rel="noopener">Visit YouTube Channel</a> <a class="btn" style="margin-left:10px" href="https://www.facebook.com/profile.php?id=61582426134039" target="_blank" rel="noopener">Facebook</a> <a class="btn" style="margin-left:10px" href="https://www.instagram.com/shikari_musics/" target="_blank" rel="noopener">Instagram</a> <a class="btn" style="margin-left:10px" href="https://www.tiktok.com/@shikari.music" target="_blank" rel="noopener">TikTok</a>
+    </section>
+  </main>
+  <footer><span>© SHIKARI MUSIC</span><span>INDEPENDENT • ORIGINAL • OUR VISION TOWARDS NATION</span></footer>
+
+  <script>
+    const WHATSAPP_NUMBER = '9779846991769';
+    const SHOW_RATE_NPR = 40000;
+    const ADVANCE_PERCENT = 50; // Default advance: 50%. Change this value if your agreed advance differs.
+    const ADVANCE_NPR = Math.round(SHOW_RATE_NPR * ADVANCE_PERCENT / 100);
+
+    document.getElementById('bookingForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      if (!this.reportValidity()) return;
+      const get = id => document.getElementById(id).value.trim();
+      const booking = {
+        name: get('bookName'), phone: get('bookPhone'), type: get('eventType'),
+        date: get('eventDate'), venue: get('eventVenue'), organizer: get('organizer'), details: get('eventDetails')
+      };
+      sessionStorage.setItem('shikariPendingBooking', JSON.stringify(booking));
+      const message = [
+        'SHIKARI MUSIC — CONCERT / SHOW BOOKING ENQUIRY',
+        'Show rate: NPR ' + SHOW_RATE_NPR.toLocaleString('en-IN'),
+        'Advance requested (50%): NPR ' + ADVANCE_NPR.toLocaleString('en-IN'), '',
+        'Name: ' + booking.name, 'Contact: ' + booking.phone,
+        'Event type: ' + booking.type, 'Event date: ' + booking.date,
+        'Venue / city: ' + booking.venue, 'Organization: ' + (booking.organizer || 'Not provided'),
+        'Details: ' + (booking.details || 'Not provided'),
+        '', 'Please confirm availability and the advance payment details.'
+      ].join('\n');
+      window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message), '_blank', 'noopener');
+      const panel = document.getElementById('paymentPanel');
+      panel.classList.add('visible');
+      panel.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+
+    document.getElementById('paymentProofForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      if (!this.reportValidity()) return;
+      let booking = {};
+      try { booking = JSON.parse(sessionStorage.getItem('shikariPendingBooking') || '{}'); } catch {}
+      const transactionId = document.getElementById('transactionId').value.trim();
+      const file = document.getElementById('paymentScreenshot').files[0];
+      const message = [
+        'SHIKARI MUSIC — ADVANCE PAYMENT SUBMISSION',
+        'Booking name: ' + (booking.name || 'Not provided'),
+        'Event: ' + (booking.type || 'Not provided'),
+        'Date: ' + (booking.date || 'Not provided'),
+        'Venue: ' + (booking.venue || 'Not provided'),
+        'Advance amount: NPR ' + ADVANCE_NPR.toLocaleString('en-IN'),
+        'Bank: Rastriya Banijya Bank',
+        'Transaction ID: ' + transactionId,
+        'Screenshot selected: ' + (file ? file.name : 'No file selected'),
+        '', 'I will attach the payment screenshot in this WhatsApp chat. Please verify my payment.'
+      ].join('\n');
+      window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message), '_blank', 'noopener');
+    });
+
+  </script>
+</body>
+</html>
